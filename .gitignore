@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Editor
+.vscode/
+.idea/
+
+# Photos and video (too heavy for the repo)
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.png
+*.mp4
+
+# Mission data and outputs
+data/
+foto/
+foto_geotag/
+OriginalMeter/
+*.csv
+*.gpx
+# ...except small examples, if you add an examples/ folder
+!examples/*.csv
+!examples/*.gpx
+
+Copie/
+desktop.ini
+pip
+python
+python3
+.venv/
