@@ -3,11 +3,11 @@
 ![Python](https://img.shields.io/badge/python-3.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-A modular Python software architecture that extends a low-cost, closed-architecture commercial Remotely Operated Vehicle (**Chasing Gladius Mini S**) for underwater photogrammetry and coastal marine monitoring.
+A modular Python software architecture that extends a low-cost, closed-architecture commercial Remotely Operated Vehicle (Chasing Gladius Mini S) for underwater photogrammetry and coastal marine monitoring.
 
-The pipeline captures the ROV's real-time UDP telemetry, synchronizes it with high-resolution imagery from an external action camera (**Insta360 Ace Pro 2**) and with the GPS log of a towed surface float, and writes latitude, longitude and depth into the EXIF metadata of copies of the photos, ready to be imported into Structure-from-Motion (SfM) software such as **Agisoft Metashape**.
+The pipeline captures the ROV's real-time UDP telemetry, synchronizes it with high-resolution imagery from an external action camera (Insta360 Ace Pro 2) and with the GPS log of a towed surface float, and writes latitude, longitude and depth into the EXIF metadata of copies of the photos, ready to be imported into Structure-from-Motion (SfM) software such as Agisoft Metashape.
 
-> **Academic context.** Developed for a B.Sc. thesis in Computer Science, *"Architetture software per l'acquisizione dati da veicoli subacquei a supporto della fotogrammetria e del monitoraggio marino"*, by **Danilo Poli** (advisor: Carlo Giannelli; co-advisor: Dr. Simone Modugno), as part of an internship within the European projects **LIFE NatuReef** and **Interreg Biopressadria**.
+> **Academic context.** Developed for a B.Sc. thesis in Computer Science at University of Ferrara, *"Software Architectures for Underwater Vehicle Data Acquisition Supporting Photogrammetry and Marine Monitoring"*, by Danilo Poli (advisor: Prof. Carlo Giannelli; co-advisor: Dr. Simone Modugno).
 
 ---
 
@@ -107,7 +107,7 @@ python main.py --csv ./data/output_mission/telemetria.csv --porta 8500
 
 The start date and time are appended to the file name (`telemetria_YYYYMMDD_HHMMSS.csv`), so a new session never overwrites the previous one. Stop with `CTRL+C`.
 
-> **Timing.** The recorded timestamp is the moment of **reception on the laptop** (system clock, UTC), not the onboard sampling time, so it includes transmission latency and any offset of the laptop clock. Synchronize the laptop clock before the dive.
+> **Timing.** The recorded timestamp is the moment of reception on the laptop (system clock, UTC), not the onboard sampling time, so it includes transmission latency and any offset of the laptop clock. Synchronize the laptop clock before the dive.
 
 ### Phase 2: post-processing
 
@@ -117,7 +117,7 @@ The start date and time are appended to the file name (`telemetria_YYYYMMDD_HHMM
 python calcola_offset.py --misura "IMG_0001.jpg=15:13:48"
 ```
 
-The reference time must be entered in **UTC** (`HH:MM:SS` or `YYYY-MM-DD HH:MM:SS`). Repeat `--misura` for several photos spread over the session to also get the standard deviation and the drift. The script prints the value to pass to the next step.
+The reference time must be entered in UTC (`HH:MM:SS` or `YYYY-MM-DD HH:MM:SS`). Repeat `--misura` for several photos spread over the session to also get the standard deviation and the drift. The script prints the value to pass to the next step.
 
 **2. Fuse telemetry, GPX and photos.**
 
